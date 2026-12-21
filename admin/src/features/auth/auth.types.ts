@@ -6,7 +6,7 @@ export interface AdminSignInCredentials {
 export interface ApiAdminUser {
   id: number;
   full_name: string;
-  email: string;
+  email: string | null;
 }
 
 export interface AdminLoginApiData {
@@ -25,7 +25,7 @@ export interface AdminLoginApiResponse {
 export interface AdminUser {
   id: number;
   fullName: string;
-  email: string;
+  email: string | null;
 }
 
 export interface AdminAuthResult {
