@@ -46,14 +46,15 @@ function normalizeUser(value: unknown): AdminUser | null {
 
   const id = value.id;
   const fullName = readNonEmptyString(value.full_name);
-  const email = readNonEmptyString(value.email);
+  const email =
+    value.email === null ? null : readNonEmptyString(value.email);
 
   if (
     typeof id !== 'number' ||
     !Number.isInteger(id) ||
     fullName === undefined ||
     email === undefined ||
-    !isUsableEmail(email)
+    (email !== null && !isUsableEmail(email))
   ) {
     return null;
   }
