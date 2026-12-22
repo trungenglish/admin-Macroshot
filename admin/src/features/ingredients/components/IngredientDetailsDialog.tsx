@@ -196,10 +196,7 @@ export function IngredientDetailsDialog({
                           className='contents'
                         >
                           <dt>
-                            {nutrient.name}{' '}
-                            {!nutrient.isActive && (
-                              <Badge variant='secondary'>Inactive</Badge>
-                            )}
+                            {nutrient.name}
                           </dt>
                           <dd>
                             {amount} {nutrient.unit} / 100g

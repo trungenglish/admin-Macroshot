@@ -43,10 +43,6 @@ const nutrientLink = z.object({
       ),
     name: z.string(),
     unit: z.enum(NUTRIENT_UNITS),
-    isActive: z.boolean(),
-    ingredientCount: z
-      .number()
-      .refine((count) => Number.isSafeInteger(count) && count >= 0),
   }),
   amount,
 });

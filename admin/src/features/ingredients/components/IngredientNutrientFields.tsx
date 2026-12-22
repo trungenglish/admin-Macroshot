@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useFieldArray, useWatch, type UseFormReturn } from 'react-hook-form';
 
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
   Empty,
@@ -60,22 +59,16 @@ export function IngredientNutrientFields({
             <FieldLabel htmlFor={fieldId}>
               {field.nutrient.name} ({field.nutrient.unit} / 100g)
             </FieldLabel>
-            {!field.nutrient.isActive && (
-              <Badge variant='secondary'>Inactive</Badge>
-            )}
             <Input
               id={fieldId}
               {...form.register(`nutrientLinks.${index}.amount`)}
               inputMode='decimal'
-              readOnly={!field.nutrient.isActive}
               disabled={disabled}
               aria-invalid={Boolean(failure)}
               aria-describedby={`${fieldId}-help${failure ? ` ${fieldId}-error` : ''}`}
             />
             <FieldDescription id={`${fieldId}-help`}>
-              {field.nutrient.isActive
-                ? 'Enter a non-negative amount with up to 4 decimal places.'
-                : 'Historical amount is read-only. Remove this link explicitly if no longer needed.'}
+              Enter a non-negative amount with up to 4 decimal places.
             </FieldDescription>
             <FieldError
               id={`${fieldId}-error`}

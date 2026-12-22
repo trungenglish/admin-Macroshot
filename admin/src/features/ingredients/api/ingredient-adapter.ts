@@ -35,8 +35,6 @@ const linksSchema = z
         id,
         name: z.string(),
         unit: z.enum(NUTRIENT_UNITS),
-        isActive: z.boolean(),
-        ingredientCount: count,
       }),
       amount: z.union([z.string(), z.number()]),
     }),
@@ -46,8 +44,8 @@ const linksSchema = z
       new Set(links.map((link) => link.nutrient.id)).size === links.length,
   );
 
-/** Supplemental domain metadata is a future integration requirement, NOT a
- * claimed backend response envelope. Absence or malformed metadata stays unknown. */
+/** Optional association data from ingredient responses. Missing or malformed
+ * links stay unknown rather than being treated as an empty association list. */
 export interface IngredientSupplementalMetadata {
   nutrientLinks?: unknown;
   recipeCount?: unknown;

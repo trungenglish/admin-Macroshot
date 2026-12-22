@@ -1,8 +1,10 @@
 import type { Nutrient } from '@/features/nutrients/nutrient.types';
 import type { ContentLanguage } from '@/shared/languages/content-language';
 
+export type IngredientLinkedNutrient = Pick<Nutrient, 'id' | 'name' | 'unit'>;
+
 export interface IngredientNutrientLink {
-  nutrient: Nutrient;
+  nutrient: IngredientLinkedNutrient;
   amount: string;
 }
 
